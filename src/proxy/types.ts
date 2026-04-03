@@ -1,0 +1,75 @@
+import type { Readable } from 'node:stream';
+
+import type { FastifyReply, FastifyRequest } from 'fastify';
+
+export type ProxyRequestState = {
+  method: string;
+  path: string;
+  queryString: string;
+  headers: Record<string, string | string[]>;
+  body?: unknown;
+};
+
+export type ProxyResponseMode = 'buffer' | 'stream';
+
+export type ProxyBaseResponseState = {
+  statusCode: number;
+  headers: Record<string, string | string[]>;
+  mode: ProxyResponseMode;
+  isSse: boolean;
+};
+
+export type ProxyBufferedResponseState = ProxyBaseResponseState & {
+  mode: 'buffer';
+  body: Buffer;
+  text: () => string;
+  json: <T = unknown>() => T;
+};
+
+export type ProxyStreamingResponseState = ProxyBaseResponseState & {
+  mode: 'stream';
+  body?: undefined;
+  text?: undefined;
+  json?: undefined;
+};
+
+export type ProxyResponseState = ProxyBufferedResponseState | ProxyStreamingResponseState;
+
+export type ProxyMeta = {
+  traceId: string;
+  startedAt: number;
+};
+
+export type ProxyRequestContext = {
+  clientReq: FastifyRequest;
+  clientRes: FastifyReply;
+  upstream: URL;
+  request: ProxyRequestState;
+  meta: ProxyMeta;
+};
+
+export type ProxyResponseContext = ProxyRequestContext & {
+  response: ProxyResponseState;
+};
+
+export type ProxyErrorContext = ProxyRequestContext & {
+  error: Error;
+};
+
+export type ProxyHooks = {
+  beforeRequest?: (context: ProxyRequestContext) => Promise<void> | void;
+  transformResponse?: (context: ProxyResponseContext & { response: ProxyBufferedResponseState }) => Promise<void> | void;
+  transformResponseStream?: (
+    context: ProxyResponseContext,
+    stream: Readable,
+  ) => Promise<Readable> | Readable;
+  onProxyError?: (context: ProxyErrorContext) => Promise<void> | void;
+};
+
+export type CreateProxyServerOptions = {
+  upstream: string;
+  timeout?: number;
+  responseMode?: (context: ProxyRequestContext) => Promise<ProxyResponseMode> | ProxyResponseMode;
+  hooks?: ProxyHooks;
+  logger?: boolean;
+};
