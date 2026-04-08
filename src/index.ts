@@ -1,8 +1,6 @@
 import { createProxyServer } from './proxy/create-proxy-server.js';
 import { resolveRuntimeConfig } from './config/resolve-runtime-config.js';
 import { logRequestBefore, logResponseBefore } from './utils/log.js';
-import { rewriteRequestHeaders } from './agentrouter/rewriting-request-headers.js';
-import { fixMessage } from './agentrouter/fix-message.js';
 import { createAppLogger } from './utils/logger.js';
 
 let runtimeConfig;
