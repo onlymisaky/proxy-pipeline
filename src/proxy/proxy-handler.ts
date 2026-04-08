@@ -57,8 +57,8 @@ function buildBufferedResponseState(
     mode: 'buffer',
     isSse,
     body,
-    text: () => body.toString('utf8'),
-    json: <T = unknown>() => JSON.parse(body.toString('utf8')) as T,
+    text: (encoding: BufferEncoding = 'utf8') => body.toString(encoding),
+    json: <T = unknown>(encoding: BufferEncoding = 'utf8') => JSON.parse(body.toString(encoding)) as T,
   };
 }
 

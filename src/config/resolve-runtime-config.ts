@@ -1,5 +1,5 @@
 const DEFAULT_PORT = 3000;
-const DEFAULT_UPSTREAM = 'https://agentrouter.org/';
+const DEFAULT_UPSTREAM = 'https://www.baidu.com/';
 
 export type RuntimeConfig = {
   port: number;

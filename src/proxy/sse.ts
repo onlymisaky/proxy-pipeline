@@ -10,6 +10,7 @@ export type SseEvent = {
 
 export type SseTransformOptions = {
   onEvent?: (event: SseEvent) => Promise<SseEvent | null> | SseEvent | null;
+  encoding?: BufferEncoding;
 };
 
 type MutableSseEvent = {
@@ -39,7 +40,7 @@ class SseTransform extends Transform {
 
   private async processChunk(chunk: Buffer | string, callback: TransformCallback): Promise<void> {
     try {
-      this.pendingText += typeof chunk === 'string' ? chunk : chunk.toString('utf8');
+      this.pendingText += typeof chunk === 'string' ? chunk : chunk.toString(this.options.encoding || 'utf8');
 
       while (true) {
         const newlineIndex = this.pendingText.indexOf('\n');

@@ -1,6 +1,6 @@
 import type { Readable } from 'node:stream';
 
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyBaseLogger, FastifyReply, FastifyRequest } from 'fastify';
 
 export type ProxyRequestState = {
   method: string;
@@ -22,8 +22,8 @@ export type ProxyBaseResponseState = {
 export type ProxyBufferedResponseState = ProxyBaseResponseState & {
   mode: 'buffer';
   body: Buffer;
-  text: () => string;
-  json: <T = unknown>() => T;
+  text: (encoding?: BufferEncoding) => string;
+  json: <T = unknown>(encoding?: BufferEncoding) => T;
 };
 
 export type ProxyStreamingResponseState = ProxyBaseResponseState & {
@@ -71,5 +71,5 @@ export type CreateProxyServerOptions = {
   timeout?: number;
   responseMode?: (context: ProxyRequestContext) => Promise<ProxyResponseMode> | ProxyResponseMode;
   hooks?: ProxyHooks;
-  logger?: boolean;
+  logger?: boolean | FastifyBaseLogger;
 };
