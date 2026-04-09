@@ -2,13 +2,13 @@ import type { FastifyReply } from 'fastify';
 
 import type { CreateProxyServerOptions, ProxyErrorContext, ProxyRequestContext } from './types.js';
 
-type ReplyLike = {
+interface ReplyLike {
   code: (statusCode: number) => ReplyLike;
   header: (key: string, value: string | string[]) => ReplyLike;
   send: (payload?: unknown) => ReplyLike;
   sent: boolean;
   log: FastifyReply['log'];
-};
+}
 
 export async function handleProxyError(
   reply: ReplyLike,

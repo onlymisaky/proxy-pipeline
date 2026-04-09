@@ -12,6 +12,7 @@ const RESET = '\x1B[0m'
 const DIM = '\x1B[2m'
 const RED = '\x1B[31m'
 const YELLOW = '\x1B[33m'
+// eslint-disable-next-line unused-imports/no-unused-vars
 const GREEN = '\x1B[32m'
 const BLUE = '\x1B[34m'
 const MAGENTA = '\x1B[35m'
@@ -87,6 +88,7 @@ function pickErrorPayload(payload: LoggerPayload | undefined) {
   }
 }
 
+// eslint-disable-next-line unused-imports/no-unused-vars
 function pickRequestPayload(payload: LoggerPayload | undefined) {
   if (!payload?.req || typeof payload.req !== 'object') {
     return payload
@@ -101,7 +103,7 @@ function pickRequestPayload(payload: LoggerPayload | undefined) {
     remotePort: req.remotePort,
   }
 }
-
+// eslint-disable-next-line unused-imports/no-unused-vars
 function pickResponsePayload(payload: LoggerPayload | undefined) {
   if (!payload) {
     return undefined
@@ -126,6 +128,7 @@ function writeLog(
   const timestamp = `${DIM}[${formatTimestamp()}]${RESET}`
   const header = `${color}${title}${RESET}${formatMeta(bindings)}`
   const body = payload === undefined ? '' : `\n${indentBlock(prettyJson(payload))}`
+  // eslint-disable-next-line no-console
   console.log(`${timestamp} ${header}${body}`)
 }
 

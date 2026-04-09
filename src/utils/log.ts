@@ -42,6 +42,7 @@ function writeLog(color: string, label: string, value: unknown) {
   const timestamp = `${DIM}[${formatTimestamp()}]${RESET}`
   const title = `${color}${label}${RESET}`
   const body = indentBlock(safeSerialize(value))
+  // eslint-disable-next-line no-console
   console.log(`${timestamp} ${title}\n${body}`)
 }
 

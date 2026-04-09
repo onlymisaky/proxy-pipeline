@@ -1,26 +1,27 @@
-import { Transform, type TransformCallback } from 'node:stream';
+import type { TransformCallback } from 'node:stream';
+import { Transform } from 'node:stream';
 
-export type SseEvent = {
+export interface SseEvent {
   data?: string;
   event?: string;
   id?: string;
   retry?: string;
   comments?: string[];
-};
+}
 
-export type SseTransformOptions = {
+export interface SseTransformOptions {
   onEvent?: (event: SseEvent) => Promise<SseEvent | null> | SseEvent | null;
   encoding?: BufferEncoding;
-};
+}
 
-type MutableSseEvent = {
+interface MutableSseEvent {
   dataLines: string[];
   event?: string;
   id?: string;
   retry?: string;
   comments: string[];
   hasFields: boolean;
-};
+}
 
 class SseTransform extends Transform {
   private pendingText = '';
@@ -114,9 +115,6 @@ class SseTransform extends Transform {
       case 'retry':
         this.pendingEvent.retry = value;
         this.pendingEvent.hasFields = true;
-        return;
-      default:
-        return;
     }
   }
 

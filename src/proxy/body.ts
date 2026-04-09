@@ -23,8 +23,8 @@ export function normalizeOutgoingBody(
 
   const contentTypeHeader = firstHeaderValue(headers['content-type']);
   const contentType = contentTypeHeader?.split(';', 1)[0]?.trim();
-  const serialized =
-    contentType === 'application/x-www-form-urlencoded'
+  const serialized
+    = contentType === 'application/x-www-form-urlencoded'
       ? new URLSearchParams(body as Record<string, string>).toString()
       : JSON.stringify(body);
 

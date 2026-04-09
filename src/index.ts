@@ -1,5 +1,5 @@
-import { createProxyServer } from './proxy/create-proxy-server.js';
 import { resolveRuntimeConfig } from './config/resolve-runtime-config.js';
+import { createProxyServer } from './proxy/create-proxy-server.js';
 import { logRequestBefore, logResponseBefore } from './utils/log.js';
 import { createAppLogger } from './utils/logger.js';
 
@@ -31,7 +31,7 @@ const server = createProxyServer({
           // TODO: Buffer encoding
           const text = !responseEncoding ? data.toString() : data.toString('utf-8');
           logResponseBefore(text);
-        } catch (error) {
+        } catch {
           logResponseBefore(data.toString());
         }
       })

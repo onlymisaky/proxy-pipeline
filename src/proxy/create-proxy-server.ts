@@ -1,11 +1,12 @@
-import { randomUUID } from 'node:crypto';
+import type { FastifyInstance, FastifyServerOptions, HTTPMethods } from 'fastify';
 
-import fastify, { FastifyServerOptions, type FastifyInstance, type HTTPMethods } from 'fastify';
-import replyFrom from '@fastify/reply-from';
-import rawBodyPlugin from 'fastify-raw-body';
-
-import { createProxyHandler } from './proxy-handler.js';
 import type { CreateProxyServerOptions } from './types.js';
+import { randomUUID } from 'node:crypto';
+import replyFrom from '@fastify/reply-from';
+import fastify from 'fastify';
+
+import rawBodyPlugin from 'fastify-raw-body';
+import { createProxyHandler } from './proxy-handler.js';
 
 const PROXY_METHODS: HTTPMethods[] = ['DELETE', 'GET', 'HEAD', 'OPTIONS', 'PATCH', 'POST', 'PUT'];
 
@@ -13,10 +14,11 @@ export function createProxyServer(options: CreateProxyServerOptions): FastifyIns
   const upstream = new URL(options.upstream);
   const loggerOptions: Pick<FastifyServerOptions, 'logger'> | Pick<FastifyServerOptions, 'loggerInstance'> = typeof options.logger === 'object'
     ? {
-      loggerInstance: options.logger,
-    } : {
-      logger: !!options.logger,
-    }
+        loggerInstance: options.logger,
+      }
+    : {
+        logger: !!options.logger,
+      }
   const server = fastify({
     ...loggerOptions,
     disableRequestLogging: false,

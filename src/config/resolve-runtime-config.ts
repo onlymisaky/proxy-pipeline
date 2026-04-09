@@ -1,15 +1,15 @@
 const DEFAULT_PORT = 3000;
 const DEFAULT_UPSTREAM = 'https://www.baidu.com/';
 
-export type RuntimeConfig = {
+export interface RuntimeConfig {
   port: number;
   upstream: string;
-};
+}
 
-type ParsedArgs = {
+interface ParsedArgs {
   port?: string;
   upstream?: string;
-};
+}
 
 export function resolveRuntimeConfig(args: string[]): RuntimeConfig {
   const parsedArgs = parseCliArgs(args);
@@ -60,6 +60,7 @@ function parseCliArgs(args: string[]): ParsedArgs {
 }
 
 function parsePort(value: string): number {
+  // eslint-disable-next-line e18e/prefer-static-regex
   if (!/^\d+$/.test(value)) {
     throw new Error(`invalid port: ${value}`);
   }

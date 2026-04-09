@@ -1,23 +1,23 @@
-import type { Readable } from 'node:stream';
-
 import type { FastifyBaseLogger, FastifyReply, FastifyRequest } from 'fastify';
 
-export type ProxyRequestState = {
+import type { Readable } from 'node:stream';
+
+export interface ProxyRequestState {
   method: string;
   path: string;
   queryString: string;
   headers: Record<string, string | string[]>;
   body?: unknown;
-};
+}
 
 export type ProxyResponseMode = 'buffer' | 'stream';
 
-export type ProxyBaseResponseState = {
+export interface ProxyBaseResponseState {
   statusCode: number;
   headers: Record<string, string | string[]>;
   mode: ProxyResponseMode;
   isSse: boolean;
-};
+}
 
 export type ProxyBufferedResponseState = ProxyBaseResponseState & {
   mode: 'buffer';
@@ -35,18 +35,18 @@ export type ProxyStreamingResponseState = ProxyBaseResponseState & {
 
 export type ProxyResponseState = ProxyBufferedResponseState | ProxyStreamingResponseState;
 
-export type ProxyMeta = {
+export interface ProxyMeta {
   traceId: string;
   startedAt: number;
-};
+}
 
-export type ProxyRequestContext = {
+export interface ProxyRequestContext {
   clientReq: FastifyRequest;
   clientRes: FastifyReply;
   upstream: URL;
   request: ProxyRequestState;
   meta: ProxyMeta;
-};
+}
 
 export type ProxyResponseContext = ProxyRequestContext & {
   response: ProxyResponseState;
@@ -56,7 +56,7 @@ export type ProxyErrorContext = ProxyRequestContext & {
   error: Error;
 };
 
-export type ProxyHooks = {
+export interface ProxyHooks {
   beforeRequest?: (context: ProxyRequestContext) => Promise<void> | void;
   transformResponse?: (context: ProxyResponseContext & { response: ProxyBufferedResponseState }) => Promise<void> | void;
   transformResponseStream?: (
@@ -64,12 +64,12 @@ export type ProxyHooks = {
     stream: Readable,
   ) => Promise<Readable> | Readable;
   onProxyError?: (context: ProxyErrorContext) => Promise<void> | void;
-};
+}
 
-export type CreateProxyServerOptions = {
+export interface CreateProxyServerOptions {
   upstream: string;
   timeout?: number;
   responseMode?: (context: ProxyRequestContext) => Promise<ProxyResponseMode> | ProxyResponseMode;
   hooks?: ProxyHooks;
   logger?: boolean | FastifyBaseLogger;
-};
+}

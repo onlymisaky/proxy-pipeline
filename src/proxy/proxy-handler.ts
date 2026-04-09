@@ -1,9 +1,16 @@
-import { Buffer } from 'node:buffer';
-import type { Readable } from 'node:stream';
-import { buffer as streamToBuffer } from 'node:stream/consumers';
-
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { Readable } from 'node:stream';
+import type {
+  CreateProxyServerOptions,
+  ProxyBufferedResponseState,
+  ProxyResponseContext,
+  ProxyResponseMode,
+  ProxyStreamingResponseState,
+} from './types.js';
 
+import { Buffer } from 'node:buffer';
+
+import { buffer as streamToBuffer } from 'node:stream/consumers';
 import { normalizeOutgoingBody } from './body.js';
 import {
   applyResponseHeaders,
@@ -14,13 +21,6 @@ import {
 } from './headers.js';
 import { handleProxyError, toError } from './proxy-error.js';
 import { buildRequestContext } from './request-context.js';
-import type {
-  CreateProxyServerOptions,
-  ProxyBufferedResponseState,
-  ProxyResponseContext,
-  ProxyResponseMode,
-  ProxyStreamingResponseState,
-} from './types.js';
 import { buildUpstreamUrl, normalizeMethod } from './upstream-url.js';
 
 function isEventStreamContentType(value: string | string[] | undefined): boolean {

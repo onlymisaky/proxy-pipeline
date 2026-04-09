@@ -1,14 +1,14 @@
-import { Buffer } from 'node:buffer';
-
 import type { FastifyReply } from 'fastify';
 
-type ReplyLike = {
+import type { Buffer } from 'node:buffer';
+
+interface ReplyLike {
   code: (statusCode: number) => ReplyLike;
   header: (key: string, value: string | string[]) => ReplyLike;
   send: (payload?: unknown) => ReplyLike;
   sent: boolean;
   log: FastifyReply['log'];
-};
+}
 
 const HOP_BY_HOP_HEADERS = new Set([
   'connection',
