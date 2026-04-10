@@ -30,6 +30,7 @@ export function createProxyServer(options: CreateProxyServerOptions): FastifyIns
   });
 
   server.register(replyFrom, {
+    ...options.replyFromOptions,
     base: upstream.origin,
   });
 

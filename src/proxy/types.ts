@@ -1,3 +1,4 @@
+import type { FastifyReplyFromOptions } from '@fastify/reply-from';
 import type { FastifyBaseLogger, FastifyReply, FastifyRequest } from 'fastify';
 
 import type { Readable } from 'node:stream';
@@ -72,4 +73,5 @@ export interface CreateProxyServerOptions {
   responseMode?: (context: ProxyRequestContext) => Promise<ProxyResponseMode> | ProxyResponseMode;
   hooks?: ProxyHooks;
   logger?: boolean | FastifyBaseLogger;
+  replyFromOptions?: Omit<FastifyReplyFromOptions, 'base'>;
 }
