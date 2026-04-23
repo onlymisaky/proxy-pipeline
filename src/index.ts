@@ -1,6 +1,18 @@
+/* eslint-disable no-console */
 import { resolveRuntimeConfig } from './config/resolve-runtime-config.js';
 import { createProxyServer } from './proxy/create-proxy-server.js';
-import { logRequestBefore, logResponseBefore } from './utils/log.js';
+import {
+  BLUE,
+  colorize,
+  CYAN,
+  DIM,
+  formatTimestamp,
+  GREEN,
+  indentBlock,
+  MAGENTA,
+  RESET,
+  safeSerialize,
+} from './utils/log.js';
 import { createAppLogger } from './utils/logger.js';
 
 let runtimeConfig;
@@ -19,10 +31,18 @@ const server = createProxyServer({
   upstream,
   hooks: {
     beforeRequest(context) {
-      logRequestBefore(context.request.body);
+      const timestamp = `${DIM}[${formatTimestamp()}]${RESET}`
+      const method = colorize(context.request.method.toUpperCase(), BLUE)
+      const path = colorize(context.request.path, BLUE)
+      const headers = colorize(indentBlock(safeSerialize(context.request.headers)), GREEN)
+      const body = colorize(indentBlock(safeSerialize(context.request.body)), MAGENTA)
+
+      console.log(`${timestamp} ${method}${path}`)
+      console.log(headers)
+      console.log(body)
     },
     transformResponse(context) {
-      logResponseBefore(context.response.text());
+      console.log(context.response.text())
     },
     transformResponseStream(context, stream) {
       stream.on('data', (data: Buffer) => {
@@ -30,9 +50,9 @@ const server = createProxyServer({
           const responseEncoding = context.response.headers['content-encoding'];
           // TODO: Buffer encoding
           const text = !responseEncoding ? data.toString() : data.toString('utf-8');
-          logResponseBefore(text);
+          console.log(`${CYAN}${text}${RESET}`)
         } catch {
-          logResponseBefore(data.toString());
+          console.error(data.toString())
         }
       })
       return stream;
