@@ -34,15 +34,23 @@ const server = createProxyServer({
       const timestamp = `${DIM}[${formatTimestamp()}]${RESET}`
       const method = colorize(context.request.method.toUpperCase(), BLUE)
       const path = colorize(context.request.path, BLUE)
-      const headers = colorize(indentBlock(safeSerialize(context.request.headers)), GREEN)
-      const body = colorize(indentBlock(safeSerialize(context.request.body)), MAGENTA)
+      console.log(`${timestamp} ${method} ${path}`)
+      if (context.request.queryString) {
+        console.log(context.request.queryString)
+      }
 
-      console.log(`${timestamp} ${method}${path}`)
+      const headers = colorize(indentBlock(safeSerialize(context.request.headers)), GREEN)
       console.log(headers)
-      console.log(body)
+
+      if (context.request.body) {
+        const body = colorize(indentBlock(safeSerialize(context.request.body)), MAGENTA)
+        console.log(body)
+      }
     },
     transformResponse(context) {
-      console.log(context.response.text())
+      const text = context.response.text()
+      const textBlock = indentBlock(safeSerialize(text))
+      console.log(colorize(textBlock, CYAN))
     },
     transformResponseStream(context, stream) {
       stream.on('data', (data: Buffer) => {
@@ -50,7 +58,9 @@ const server = createProxyServer({
           const responseEncoding = context.response.headers['content-encoding'];
           // TODO: Buffer encoding
           const text = !responseEncoding ? data.toString() : data.toString('utf-8');
-          console.log(`${CYAN}${text}${RESET}`)
+          const serializedText = safeSerialize(text)
+          const textBlock = indentBlock(serializedText)
+          console.log(colorize(textBlock, CYAN))
         } catch {
           console.error(data.toString())
         }
